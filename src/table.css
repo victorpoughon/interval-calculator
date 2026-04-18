@@ -1,6 +1,10 @@
 table {
     margin: 0 auto;
     border-collapse: collapse;
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 thead th {
@@ -23,3 +27,24 @@ tbody tr:last-child td {
 tbody td:first-child { text-align: right; }
 
 col { width: unset!important }
+
+th,
+td,
+code {
+    white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+    table {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    thead th {
+        padding: 0.5rem;
+    }
+
+    tbody td {
+        padding: 0.25rem 0.75rem;
+    }
+}

@@ -33,7 +33,12 @@ function displayPush(input: string, output: string) {
 function handleEnter() {
     const inputElem = document.getElementById("main-input") as HTMLInputElement;
     const inputValue = inputElem.value || "";
-    const fullPrecision = (document.getElementById("full-precision") as HTMLInputElement).checked;
+    const fullPrecisionInput = (
+        document.getElementById("full-precision-input") as HTMLInputElement
+    ).checked;
+    const fullPrecisionDisplay = (
+        document.getElementById("full-precision-display") as HTMLInputElement
+    ).checked;
 
     // Reset color
     inputElem.style.backgroundColor = "var(--bg-accent)";
@@ -41,7 +46,7 @@ function handleEnter() {
     if (inputValue.trim() === "") return;
 
     // Process input
-    const result = calculator(inputValue, fullPrecision);
+    const result = calculator(inputValue, fullPrecisionInput, fullPrecisionDisplay);
 
     // Handle syntax error
     if (result.kind === "SyntaxError") {
@@ -53,8 +58,8 @@ function handleEnter() {
     history.push(inputValue);
     historyIndex = 0;
 
-    // Render result
-    const prompt = fullPrecision ? "➤➤" : "➤";
+    // Use a double prompt only when the parser is interpreting input precisely.
+    const prompt = fullPrecisionInput ? "\u27A4\u27A4" : "\u27A4";
     const input = `${prompt} ${inputValue}`;
 
     const output = match(result)

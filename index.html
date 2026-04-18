@@ -18,17 +18,28 @@
 
         <main>
             <div id="input-box">
-                <label>Input: </label><input type="text" id="main-input" placeholder="" />
+                <label for="main-input">Input</label><input type="text" id="main-input" placeholder="" />
                 <button id="enter-button">➤</button>
             </div>
             <div id="main-display"></div>
             <div id="toolbar">
-                <span
-                    ><label
-                        ><input type="checkbox" id="full-precision" /> Full precision</label
-                    ></span
-                >
-                <span><button id="clear-button">Clear</button></span>
+                <div id="precision-controls">
+                    <label class="precision-option" for="full-precision-input">
+                        <span class="precision-option__top">
+                            <input type="checkbox" id="full-precision-input" />
+                            <span>Interpret input precisely</span>
+                        </span>
+                        <span class="precision-option__hint">Bare numbers become outward-rounded intervals.</span>
+                    </label>
+                    <label class="precision-option" for="full-precision-display">
+                        <span class="precision-option__top">
+                            <input type="checkbox" id="full-precision-display" />
+                            <span>Show full precision</span>
+                        </span>
+                        <span class="precision-option__hint">Display exact interval bounds instead of compact rounding.</span>
+                    </label>
+                </div>
+                <button id="clear-button">Clear</button>
             </div>
         </main>
 
@@ -286,7 +297,7 @@
           </tr>
           </tbody>
           </table>
-          <h2 id="full-precision-mode">Full Precision Mode</h2>
+          <h2 id="full-precision-mode">Precision Controls</h2>
           <p>Outward rounding is implemented over IEEE 754 double
           precision floats (javascript's number type), so result
           intervals are guaranteed to contain the true value that would
@@ -297,23 +308,28 @@
           computes an interval that is guaranteed to contain
           <code>0.3</code>, even though <code>0.3</code> is not
           representable as a double precision float.</p>
-          <p>When full precision mode is enabled:</p>
+          <p><strong>Interpret input precisely</strong> changes how bare
+          numbers are parsed:</p>
           <ul>
           <li>Numbers input by the user are interpreted as the smallest
           interval that contains the IEEE 754 value closest to the input
           decimal representation but where neither bounds are equal to
           it</li>
-          <li>Output numbers are displayed with all available decimal
-          digits (using <a
-          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toString"><code>Number.toString()</code></a>)</li>
           </ul>
-          <p>When full precision mode is disabled:</p>
+          <p>When it is disabled:</p>
           <ul>
           <li>Numbers input by the user are interpreted as the
           degenerate interval (width zero) where both bounds are equal
           to the IEEE 754 value closest to the input decimal
           representation</li>
-          <li>Output numbers are displayed with a maximum of 4 decimal
+          </ul>
+          <p><strong>Show full precision</strong> changes only how results
+          are displayed:</p>
+          <ul>
+          <li>When enabled, output numbers are displayed with all
+          available decimal digits (using <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toString"><code>Number.toString()</code></a>)</li>
+          <li>When disabled, output numbers are displayed with a maximum of 4 decimal
           digits (using <a
           href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toPrecision"><code>Number.toPrecision()</code></a>)</li>
           </ul>

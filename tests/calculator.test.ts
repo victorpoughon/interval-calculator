@@ -3,8 +3,13 @@ import assert from "node:assert";
 
 import { calculator, EvalError } from "../src/calculator.ts";
 
-function expectValidResult(exp: string, fullPrecision: boolean, expected: string) {
-    const result = calculator(exp, fullPrecision);
+function expectValidResult(
+    exp: string,
+    fullPrecisionInput: boolean,
+    fullPrecisionDisplay: boolean,
+    expected: string
+) {
+    const result = calculator(exp, fullPrecisionInput, fullPrecisionDisplay);
     assert.ok(
         result.kind === "ValidResult",
         `${result.kind}: '${
@@ -15,7 +20,7 @@ function expectValidResult(exp: string, fullPrecision: boolean, expected: string
 }
 
 function expectSyntaxError(exp: string) {
-    const result = calculator(exp, false);
+    const result = calculator(exp, false, false);
     assert.ok(
         result.kind === "SyntaxError",
         `got ${result.kind} ${
@@ -25,13 +30,14 @@ function expectSyntaxError(exp: string) {
 }
 
 function expectEvalError(exp: string) {
-    const result = calculator(exp, false);
+    const result = calculator(exp, false, false);
     assert.ok(result.kind === "EvalError", "expected eval error but got " + result.kind);
 }
 
 describe("calculator tests", () => {
     it("valid expressions", () => {
-        const expect = (exp: string, expected: string) => expectValidResult(exp, false, expected);
+        const expect = (exp: string, expected: string) =>
+            expectValidResult(exp, false, false, expected);
 
         expect("1", "[1, 1]");
         expect("[-2, 2]", "[-2, 2]");
@@ -75,6 +81,18 @@ describe("calculator tests", () => {
         expect("10+3*2", "[16, 16]");
 
         expect("hull([1, 2] U [10, 11])", "[1, 11]");
+    });
+
+    it("supports independent input and display precision controls", () => {
+        expectValidResult("0.1 + 0.2", false, false, "[0.3, 0.3]");
+        expectValidResult("0.1 + 0.2", true, false, "[0.3, 0.3]");
+        expectValidResult(
+            "0.1 + 0.2",
+            true,
+            true,
+            "[0.29999999999999993, 0.3000000000000001]"
+        );
+        expectValidResult("1", false, true, "[1, 1]");
     });
 
     it("invalid syntax", () => {

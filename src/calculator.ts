@@ -14,17 +14,21 @@ export type EvalError = { kind: "EvalError"; message: string };
 export type CalculatorResult = ValidResult | SyntaxError | EvalError;
 
 // Calculator entry point
-export function calculator(input: string, fullPrecision: boolean): CalculatorResult {
+export function calculator(
+    input: string,
+    fullPrecisionInput: boolean,
+    fullPrecisionDisplay: boolean
+): CalculatorResult {
     const match = grammar.match(input);
 
     if (match.failed()) {
         return { kind: "SyntaxError", message: "Syntax Error" };
     }
 
-    const sem = makeSemantics(fullPrecision);
+    const sem = makeSemantics(fullPrecisionInput);
     try {
         const result: nsf.Union = sem(match).evalUnion();
-        const output = renderResult(result, fullPrecision);
+        const output = renderResult(result, fullPrecisionDisplay);
         return { kind: "ValidResult", output: output };
     } catch (error: any) {
         const message = `error: ${error.message}`;
@@ -32,8 +36,8 @@ export function calculator(input: string, fullPrecision: boolean): CalculatorRes
     }
 }
 
-function renderResult(result: nsf.Union, fullPrecision: boolean): string {
-    if (fullPrecision) {
+function renderResult(result: nsf.Union, fullPrecisionDisplay: boolean): string {
+    if (fullPrecisionDisplay) {
         return result.toString((x) => {
             if (x === Infinity) return "+∞";
             if (x === -Infinity) return "-∞";
