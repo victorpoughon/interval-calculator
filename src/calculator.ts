@@ -69,6 +69,17 @@ function unionNumber(val: number, fullPrecision: boolean): nsf.Union {
     else return nsf.single(val, val);
 }
 
+function solveUncertainty(u: nsf.Union, sourceString: string): nsf.Union {
+    if (u.isEmpty()) {
+        throw Error(`uncertainty '±' expects a value, got empty`);
+    }
+    if (u.intervals.some((i) => i.lo < 0 || !Number.isFinite(i.lo) || !Number.isFinite(i.hi))) {
+        throw Error(`uncertainty '±' must be positive and finite, got ${sourceString}`);
+    }
+    const max = u.intervals[u.intervals.length - 1].hi;
+    return nsf.single(-max, max);
+}
+
 function makeSemantics(fullPrecision: boolean): IntervalCalculatorSemantics {
     const sem = grammar.createSemantics();
 
@@ -87,6 +98,24 @@ function makeSemantics(fullPrecision: boolean): IntervalCalculatorSemantics {
             arg2: ohm.NonterminalNode
         ): nsf.Union {
             return nsf.sub(evalUnion(arg0), evalUnion(arg2));
+        },
+
+        AddExp_plusminus_binary(
+            left: ohm.NonterminalNode,
+            _: ohm.TerminalNode,
+            right: ohm.NonterminalNode
+        ): nsf.Union {
+            const u1 = evalUnion(left);
+            const u2 = evalUnion(right);
+            const symmetric = solveUncertainty(u2, right.sourceString);
+            return nsf.add(u1, symmetric);
+        },
+
+        AddExp_plusminus_unary(
+            _: ohm.TerminalNode,
+            right: ohm.NonterminalNode
+        ): nsf.Union {
+            return solveUncertainty(evalUnion(right), right.sourceString);
         },
 
         MulExp_mul(
@@ -137,7 +166,7 @@ function makeSemantics(fullPrecision: boolean): IntervalCalculatorSemantics {
             return evalUnion(arg1);
         },
 
-        Term_paren(
+        AtomicTerm_paren(
             _1: ohm.TerminalNode,
             arg1: ohm.NonterminalNode,
             _2: ohm.TerminalNode
@@ -145,7 +174,7 @@ function makeSemantics(fullPrecision: boolean): IntervalCalculatorSemantics {
             return evalUnion(arg1);
         },
 
-        Term_constant(name: ohm.NonterminalNode): nsf.Union {
+        AtomicTerm_constant(name: ohm.NonterminalNode): nsf.Union {
             const value = constantUnionRegistry(name.sourceString);
 
             if (value === null) {

@@ -2,8 +2,10 @@ IntervalCalculator {
   Exp = AddExp
 
   AddExp
-    = AddExp "+" MulExp     --add
-    | AddExp "-" MulExp     --sub
+    = AddExp "+" MulExp      --add
+    | AddExp "-" MulExp      --sub
+    | AddExp "±" AtomicTerm  --plusminus_binary
+    | "±" AtomicTerm         --plusminus_unary
     | MulExp
   
   MulExp
@@ -26,11 +28,14 @@ IntervalCalculator {
 
   Term
     = Interval
-    | "(" Exp ")"          --paren
+    | AtomicTerm
+    | "∞"                  --infsymbol
+
+  AtomicTerm
+    = "(" Exp ")"          --paren
     | FunctionExp
     | number
     | identifier           --constant
-    | "∞"                  --infsymbol
     
   identifier = identifierFirstLetter (letter | digit)*
  

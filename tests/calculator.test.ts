@@ -75,10 +75,21 @@ describe("calculator tests", () => {
         expect("10+3*2", "[16, 16]");
 
         expect("hull([1, 2] U [10, 11])", "[1, 11]");
+
+        expect("±0", "[0, 0]");
+        expect("±1", "[-1, 1]");
+        expect("1 ± 2.5", "[-1.5, 3.5]");
+        expect("1 ± pi", "[-2.142, 4.142]");
+        expect("(1+2) ± (3+4)", "[-4, 10]");
     });
 
     it("invalid syntax", () => {
         const expect = expectSyntaxError;
+
+        expect("±[1, 2]");
+        expect("1 + ±1");
+        expect("±-2");
+        expect("1 ± -2");
 
         expect("");
         expect("U");
@@ -106,5 +117,6 @@ describe("calculator tests", () => {
 
         expect("sqrt()");
         expect("sqrt(1, 2)");
+        expect("±∞");
     });
 });

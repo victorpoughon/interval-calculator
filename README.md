@@ -15,6 +15,11 @@ You can use it to represent uncertainty:
     ➤ 50 * (10 + [-1, 1])
     [450, 550]
 
+Or with the shorthand notation:
+
+    ➤ 50 * (10 ± 1)
+    [450, 550]
+
 You can also compute more complex interval expressions, using the
 interval union operator `U`:
 
@@ -40,6 +45,7 @@ despite floating point precision issues:
 |                | Syntax <!--                      --> | Examples                                              |
 | -------------: | ------------------------------------ | ----------------------------------------------------- |
 |       Interval | `[a, b]`                             | `[0.5, 0.6]`                                          |
+|    Uncertainty | `± n` or `A ± n`                     | `➤ ±5`<br>`[-5, 5]`<br>`➤ 10 ± 1`<br>`[9, 11]`        |
 |          Union | `[a, b] U [c, d]`                    | `[0, 1] U [5, 6]`                                     |
 |       Addition | `A + B`                              | `➤ [90, 100] + [-2, 2]`<br>`[88, 102]`                |
 |    Subtraction | `A - B`                              | `➤ [14, 16] - [8, 12]`<br>`[2, 8]`                    |
@@ -47,7 +53,7 @@ despite floating point precision issues:
 |       Division | `A / B`                              | `➤ [2, 4] / [-1, 2]`<br>`[-∞, -2] U [1, +∞]`          |
 |       Exponent | `A ^ B`                              | `➤ [2, 3] ^ [-2, 3]`<br>`[0.1111, 27]`                |
 |      Functions | `function(...)`                      | `➤ log10([1, 10000])`<br>`[0, 4]`                     |
-|      Constants | `name`                               | `➤➤ pi`<br>`[3.1415926535897927, 3.1415926535897936]` |
+|      Constants | `name`                               | `➤ pi`<br>`[3.1415926535897927, 3.1415926535897936]` |
 
 Note: you can input intervals with the bracket syntax: `[1, 2]`, or bare numbers
 without brackets:&nbsp;`3.14`. Bare numbers are intepreted as a narrow interval,

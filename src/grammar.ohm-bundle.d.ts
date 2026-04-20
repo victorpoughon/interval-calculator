@@ -15,6 +15,8 @@ export interface IntervalCalculatorActionDict<T> extends BaseActionDict<T> {
   Exp?: (this: NonterminalNode, arg0: NonterminalNode) => T;
   AddExp_add?: (this: NonterminalNode, arg0: NonterminalNode, arg1: TerminalNode, arg2: NonterminalNode) => T;
   AddExp_sub?: (this: NonterminalNode, arg0: NonterminalNode, arg1: TerminalNode, arg2: NonterminalNode) => T;
+  AddExp_plusminus_binary?: (this: NonterminalNode, arg0: NonterminalNode, arg1: TerminalNode, arg2: NonterminalNode) => T;
+  AddExp_plusminus_unary?: (this: NonterminalNode, arg0: TerminalNode, arg1: NonterminalNode) => T;
   AddExp?: (this: NonterminalNode, arg0: NonterminalNode) => T;
   MulExp_mul?: (this: NonterminalNode, arg0: NonterminalNode, arg1: TerminalNode, arg2: NonterminalNode) => T;
   MulExp_div?: (this: NonterminalNode, arg0: NonterminalNode, arg1: TerminalNode, arg2: NonterminalNode) => T;
@@ -26,10 +28,11 @@ export interface IntervalCalculatorActionDict<T> extends BaseActionDict<T> {
   UnaryTerm_pos?: (this: NonterminalNode, arg0: TerminalNode, arg1: NonterminalNode) => T;
   UnaryTerm_neg?: (this: NonterminalNode, arg0: TerminalNode, arg1: NonterminalNode) => T;
   UnaryTerm?: (this: NonterminalNode, arg0: NonterminalNode) => T;
-  Term_paren?: (this: NonterminalNode, arg0: TerminalNode, arg1: NonterminalNode, arg2: TerminalNode) => T;
-  Term_constant?: (this: NonterminalNode, arg0: NonterminalNode) => T;
   Term_infsymbol?: (this: NonterminalNode, arg0: TerminalNode) => T;
   Term?: (this: NonterminalNode, arg0: NonterminalNode) => T;
+  AtomicTerm_paren?: (this: NonterminalNode, arg0: TerminalNode, arg1: NonterminalNode, arg2: TerminalNode) => T;
+  AtomicTerm_constant?: (this: NonterminalNode, arg0: NonterminalNode) => T;
+  AtomicTerm?: (this: NonterminalNode, arg0: NonterminalNode) => T;
   identifier?: (this: NonterminalNode, arg0: NonterminalNode, arg1: IterationNode) => T;
   identifierFirstLetter?: (this: NonterminalNode, arg0: NonterminalNode | TerminalNode) => T;
   FunctionExp?: (this: NonterminalNode, arg0: NonterminalNode, arg1: TerminalNode, arg2: NonterminalNode, arg3: TerminalNode) => T;
